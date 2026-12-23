@@ -1,4 +1,4 @@
-const APP='tq-app-v2',FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
+const APP='tq-app-v4',FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(APP).then(c=>c.addAll(FILES)))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;

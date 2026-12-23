@@ -19,7 +19,7 @@ canvas{background:#fff;border:2px dashed #999;border-radius:12px;touch-action:no
 small{color:#667}
 button{font-family:inherit}button:focus-visible{outline:3px solid #3a86ff;outline-offset:2px}button.o:disabled{cursor:default}
 .back,.skip{border:0;background:none;font:inherit;cursor:pointer;color:#223;padding:4px}.skip{font-size:14px;color:#667;text-decoration:underline}
-.tile{border:0}.lv{display:block;width:100%;margin:8px 0}.lv:disabled{background:#bbb;cursor:default}.en{color:#667;margin:4px}.fb{font-size:18px;font-weight:700}
+.tile{border:0}button.main.lv{display:block;width:100%;margin:8px 0}.lv:disabled{background:#bbb;cursor:default}.en{color:#667;margin:4px}.fb{font-size:18px;font-weight:700}
 @media(prefers-reduced-motion:reduce){.pulse{animation:none}}
 @keyframes pu{50%{r:22}}.pulse{animation:pu 1.2s infinite}</style></head><body><div id="app"><p style="text-align:center;padding:24px;line-height:1.8">遊戲還沒啟動。<br>如果一直停在這裡，請不要用檔案預覽開啟，改用 Safari 或 Chrome 打開。</p></div><script>
 window.onerror=m=>{document.getElementById('app').innerHTML='<p style="padding:24px">遊戲發生錯誤，請把這行訊息傳給我：<br>'+m+'</p>'};
@@ -51,9 +51,9 @@ const X=lo=>(lo-119.9)*170+20,Y=la=>(25.45-la)*170+20;
 const out=[[121.55,25.30],[121.9,25.0],[121.85,24.6],[121.6,24.1],[121.5,23.5],[121.35,23.0],[121.0,22.4],[120.85,22.0],[120.7,22.3],[120.3,22.55],[120.15,23.0],[120.1,23.5],[120.2,24.0],[120.5,24.5],[120.9,24.85],[121.3,25.1]];
 const poly=out.map(p=>X(p[0])+','+Y(p[1])).join(' ');
 const pins=C.map((c,i)=>{const x=X(c.lo),y=Y(c.la),lk=i>S.done,dn=i<S.done;
-return `<g onclick="${lk?'':`start(${i})`}" style="cursor:pointer" opacity="${lk?.45:1}"><circle cx=${x} cy=${y} r=17 fill="${lk?'#999':c.c}" stroke="#fff" stroke-width=3 ${i==S.done?'class=pulse':''}/><text x=${x} y=${y+6} text-anchor=middle font-size=17>${lk?'🔒':c.e}</text><text x=${x} y=${y+31} text-anchor=middle font-size=14 font-weight=700 fill="#223" stroke="#fff" stroke-width=3 paint-order=stroke>${i+1}.${c.n}${dn?' ⭐'+cityStars(i):S.lv[i]?' '+S.lv[i]+'/3':''}</text></g>`}).join('');
-$.innerHTML=`<h1>🇹🇼 台灣小旅行</h1><div class=top><span>⭐ ${S.stars}</span><span>已完成 ${S.done}/${C.length}</span></div><div class=card style="padding:6px"><small>點亮的地方開始旅行!Tap the glowing city.</small>
-<svg viewBox="0 0 400 640" style="width:100%;max-height:75vh"><rect width=400 height=640 rx=18 fill="#bfe6ff"/><polygon points="${poly}" fill="#9fd88a" stroke="#4a8c3a" stroke-width=3 stroke-linejoin=round/>${pins}</svg></div><div style="text-align:center"><button class=main id=ofl onclick="dl()">📥 下載離線包 (Offline)</button><div id=ofs><small></small></div></div>`}
+return `<g onclick="${lk?'':`start(${i})`}" style="cursor:pointer" opacity="${lk?.45:1}"><circle cx=${x} cy=${y} r=17 fill="${lk?'#999':c.c}" stroke="#fff" stroke-width=3 ${i==S.done?'class="pulse"':''}/><text x=${x} y=${y+6} text-anchor=middle font-size=17>${lk?'🔒':c.e}</text><text x=${x} y=${y+31} text-anchor=middle font-size=14 font-weight=700 fill="#223" stroke="#fff" stroke-width=3 paint-order=stroke>${i+1}.${c.n}${dn?' ⭐'+cityStars(i):S.lv[i]?' '+S.lv[i]+'/3':''}</text></g>`}).join('');
+$.innerHTML=`<h1>🇹🇼 台灣小旅行</h1><div class=top><span>⭐ ${S.stars}</span><span>已完成 ${S.done}/${C.length}</span></div><div class=card style="padding:6px">${S.done<C.length?`<button class="main lv" onclick="start(${S.done})">▶ 開始：${C[S.done].n}</button>`:''}<small>也可以點地圖上發亮的城市 · 版本 4</small>
+<svg viewBox="0 0 400 640" style="width:100%;max-height:75vh"><rect width=400 height=640 rx=18 fill="#bfe6ff"/><polygon points="${poly}" fill="#9fd88a" stroke="#4a8c3a" stroke-width=3 stroke-linejoin="round"/>${pins}</svg></div><div style="text-align:center"><button class=main id=ofl onclick="dl()">📥 下載離線包 (Offline)</button><div id=ofs><small></small></div></div>`}
 let L;
 function start(i){L=null;const c=C[i],d=S.lv[i]||0;
  $.innerHTML=`<div class=top><button class=back onclick=home()>⬅ 地圖</button><span>⭐ ${S.stars}</span></div><div class=card><div class=big>${c.e}</div><h2>${c.n}</h2>${LV.map((t,n)=>`<button class="main lv" ${n>d?'disabled':''} onclick="play(${i},${n})">${n>d?'🔒 ':''}第 ${n+1} 關 · ${t}${S.best[i+'-'+n]?' ⭐'+S.best[i+'-'+n]:''}</button>`).join('')}</div>`}
